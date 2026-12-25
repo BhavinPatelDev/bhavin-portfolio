@@ -10,7 +10,7 @@ export function AskButton({ children }: { children: React.ReactNode }) {
 }
 
 export function CopyEmail() {
-  const [label, setLabel] = useState('Copy address');
+  const [label, setLabel] = useState('Copy email');
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(person.email);
@@ -18,7 +18,7 @@ export function CopyEmail() {
     } catch {
       setLabel('Select it above');
     }
-    setTimeout(() => setLabel('Copy address'), 2000);
+    setTimeout(() => setLabel('Copy email'), 2000);
   };
   return <button type="button" className="btn line" onClick={copy}>{label}</button>;
 }

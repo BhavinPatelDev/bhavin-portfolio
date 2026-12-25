@@ -26,6 +26,8 @@ function Chapter({ id, label, title, children }: { id: string; label: string; ti
   );
 }
 
+const tel = `tel:${person.phone.replace(/\s/g, '')}`;
+
 export default function Sections() {
   return (
     <>
@@ -102,9 +104,10 @@ export default function Sections() {
           <div className="wrap">
             <div className="label">Get in touch</div>
             <Say>Let&apos;s make your next release a quiet one.</Say>
-            <p>{person.email}</p>
+            <p><a href={`mailto:${person.email}`}>{person.email}</a><a href={tel}>{person.phone}</a></p>
             <div className="row">
               <a className="btn main" href={`mailto:${person.email}`}>Email me</a>
+              <a className="btn line" href={tel}>Call me</a>
               <CopyEmail />
               <a className="btn line" href={person.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
               <AskButton>Ask Kubo first</AskButton>

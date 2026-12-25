@@ -90,6 +90,7 @@ h3{font-size:19px;font-family:inherit;font-weight:600;letter-spacing:0;line-heig
 #contact .wrap{width:100%}
 #contact h2{font-size:clamp(34px,5.4vw,76px);max-width:12em;margin:0 auto}
 #contact p{color:var(--soft);font-size:19px;margin:24px auto 32px;overflow-wrap:anywhere}
+#contact p a{display:block;width:fit-content;margin:0 auto;padding:4px 8px;text-decoration:none}#contact p a:hover{color:var(--ink)}
 #contact .row{justify-content:center}
 footer{position:relative;z-index:1;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:4px 28px;padding-block:28px;padding-right:180px}
@@ -218,7 +219,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:4px 28px;padding-block:28px;padding
  #contact h2{font-size:clamp(28px,8.6vw,52px)}
  #contact p{font-size:17px;margin:18px auto 24px}
  #contact .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:420px;margin:0 auto}
- #contact .btn{padding:0 8px;font-size:15px}
+ #contact p a{padding:9px 12px}
+ #contact .btn{padding:0 8px;font-size:15px}#contact .btn:last-child{grid-column:1/-1}
  footer .wrap{justify-content:center;padding-block:20px 44px}
 
  /* chat becomes a bottom sheet */

@@ -6,6 +6,7 @@ export const person = {
   role: 'DevOps Engineer',
   place: 'Rajkot, India',
   email: 'bhavinpatel5638@gmail.com',
+  phone: '+91 88660 69919',
   linkedin: 'https://www.linkedin.com/in/bhavin-kachhadiya-402b06218',
   languages: 'English, Hindi, Gujarati',
 };
@@ -19,7 +20,7 @@ export const sections = [
   { id: 'work', title: 'Projects', shape: 'cloud', line: 'Two real projects. Ask me about either one.' },
   { id: 'experience', title: 'Experience', shape: 'helix', line: 'Front-end training first, DevOps since May 2023.' },
   { id: 'skills', title: 'Skills', shape: 'wheel', line: 'Looking for a specific tool? Just ask me.' },
-  { id: 'contact', title: 'Contact', shape: 'planet', line: 'Ready? Email is the best way to reach Bhavin.' },
+  { id: 'contact', title: 'Contact', shape: 'planet', line: 'Ready? Email or call, whichever is easier.' },
 ] as const;
 
 export type SectionId = (typeof sections)[number]['id'];
@@ -107,7 +108,7 @@ const answers: [RegExp, string, SectionId?][] = [
   [/hrms|attendance|biometric/i, 'The HRMS handles employees, leave and notices. Cron jobs pull punch entries from biometric machines, and REST APIs feed a real-time dashboard.', 'work'],
   [/b2b|migrat/i, 'For B2Brocket.ai, Bhavin designed the Azure architecture and migrated infrastructure and applications to it, with minimal downtime and zero data loss.', 'work'],
   [/cost|spend|saving|cheap/i, 'By analysing usage and right-sizing workloads, Bhavin cut monthly Azure expenses by 15% while maintaining performance SLAs.', 'experience'],
-  [/contact|hire|e-?mail|reach|in touch|available|salary|\brates?\b|notice|linkedin/i, `Email ${person.email} or message Bhavin on LinkedIn. Availability and terms are best asked directly.`, 'contact'],
+  [/contact|hire|e-?mail|phone|mobile|\bnumber\b|\bcall\b|reach|in touch|available|salary|\brates?\b|notice|linkedin/i, `Email ${person.email}, call ${person.phone} or message Bhavin on LinkedIn. Availability and terms are best asked directly.`, 'contact'],
   [/project|work on|portfolio|example|built/i, 'Two key projects: a cloud migration to Azure for B2Brocket.ai, and an HR management system.', 'work'],
   [/secur|iam\b|vulnerab|devsecops/i, 'IAM policies, image scanning, RBAC and vulnerability patching, with security brought in from the start of development.', 'build'],
   [/monitor|alert|\blogs?\b|logging|grafana|prometheus|\belk\b/i, 'Bhavin sets up alerting and logs with Site24x7, Azure Monitor and ELK, and also lists Prometheus and Grafana.', 'skills'],
