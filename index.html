@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhavin Kachhadiya, DevOps Engineer</title>
+<meta name="claude:search" content="A dark, scroll-driven portfolio for a DevOps engineer, with a 3D robot guide named Kubo that waves, follows the mouse and answers questions in a chat. A particle shape morphs for each chapter: shipping containers, the DevOps loop, a cloud, a helm wheel. Covers services, delivery pipeline, projects, experience, skills and contact. Like an interactive resume website with an AI mascot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#08090d;--panel:#101219;--ink:#f2f3f5;--soft:#c3c6cf;--dim:#979ba7;--line:#1f222b;--blue:#4b74ff;--cyan:#5fd8ff;--coral:#ff6a45}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 'Instrument Sans',Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+h1,h2,h3{margin:0;font-family:Unbounded,'Instrument Sans',sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(20px,4vw)}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+header{position:fixed;inset:0 0 auto;z-index:30;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+header.solid{background:rgba(8,9,13,.92);border-color:var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{font-family:Unbounded,sans-serif;font-weight:700;font-size:18px;text-decoration:none}
+.logo span{color:var(--cyan)}
+header nav{display:flex;align-items:center;gap:28px;font-size:15px;color:var(--soft)}
+header nav a{text-decoration:none}header nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s}
+.btn.main,header nav a.btn.main:hover{background:var(--ink);color:#0b0c10}.btn.main:hover{background:#fff}
+.btn.line{border-color:#30333d;background:rgba(8,9,13,.5)}.btn.line:hover{border-color:var(--soft)}
+.btn.sm{min-height:44px;padding:0 16px;font-size:15px}
+@media(max-width:820px){header nav a:not(.btn){display:none}}
+
+main{position:relative;z-index:1}
+section{position:relative}
+.label{font-size:15px;font-weight:600;color:var(--cyan);margin-bottom:16px}
+.say span{opacity:.3;transition:opacity .25s}.say span.lit{opacity:1}
+
+/* hero */
+#hello{min-height:100vh;display:flex;align-items:center;padding-block:96px 48px}
+#hello .wrap{width:100%}
+.hero-txt{max-width:600px}
+#hello h1{font-size:clamp(30px,4.2vw,56px)}
+#hello p{color:var(--soft);font-size:19px;max-width:30em;margin:24px 0 32px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:16px 40px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:15px;line-height:1.4;color:var(--dim)}
+.facts span{max-width:10em}
+.facts b{display:block;color:var(--ink);font:700 28px/1.3 Unbounded,sans-serif}
+
+/* chapters */
+.ch{min-height:92vh;display:flex;align-items:center;padding-block:100px}
+.ch .wrap{width:100%}
+.ch .col{max-width:620px}
+.ch h2{font-size:clamp(30px,3.9vw,52px)}
+.lead{color:var(--soft);font-size:19px;margin:22px 0 0;max-width:32em}
+h3{font-size:19px;font-family:'Instrument Sans',sans-serif;font-weight:600;letter-spacing:0;line-height:1.35}
+
+.svc{margin-top:36px;border-top:1px solid var(--line)}
+.svc div{display:grid;grid-template-columns:minmax(0,1fr) 11em;gap:4px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.svc p{grid-column:1;margin:0;color:var(--dim);font-size:16px}
+.svc span{grid-row:1/3;grid-column:2;align-self:center;text-align:right;font-size:14px;color:var(--soft)}
+@media(max-width:560px){.svc div{grid-template-columns:minmax(0,1fr)}.svc span{grid-row:auto;grid-column:1;text-align:left}}
+
+.steps{list-style:none;margin:clamp(40px,16vh,150px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--line)}
+.steps::after{content:"";position:absolute;left:0;top:7px;height:2px;width:var(--p,0%);background:var(--cyan);transition:width .2s}
+.steps li{position:relative;padding-top:32px}
+.steps li::before{content:"";position:absolute;z-index:1;top:0;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid #3a3e4a}
+.steps li.on::before{border-color:var(--cyan);background:var(--cyan)}
+.steps b{display:block;margin-bottom:4px;font-size:18px}
+.steps p{margin:0;color:var(--soft);font-size:15px}
+.steps small{display:block;margin-top:8px;color:var(--cyan);font-size:14px}
+#process .col{max-width:none}#process h2{max-width:11em}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr);margin-top:36px}.steps::before,.steps::after{display:none}.steps li{padding:0 0 0 30px}.steps li::before{top:6px}}
+
+.work{display:grid;gap:18px;margin-top:36px}
+.proj{padding:22px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.proj>p{margin:4px 0 0;color:var(--soft);font-size:16px}
+.proj ul{margin:14px 0 0;padding-left:18px;color:var(--dim);font-size:15px}
+.proj li{margin-top:4px}
+.flow{list-style:none;display:flex;margin:18px 0 0!important;padding:0!important;gap:22px}
+.flow li{position:relative;flex:1;margin:0;padding:10px 6px;border-radius:10px;background:var(--c);color:#08090d;font-weight:600;font-size:13px;line-height:1.25;text-align:center;display:grid;place-items:center}
+.flow li+li::before{content:"";position:absolute;right:100%;top:50%;width:22px;height:2px;background:var(--c)}
+.flow li+li::after{content:"";position:absolute;left:-7px;top:calc(50% - 4px);border:5px solid transparent;border-left:7px solid var(--c);border-right:0}
+@media(max-width:480px){.flow{flex-direction:column;gap:14px}.flow li+li::before{right:auto;left:50%;top:-14px;width:2px;height:14px}.flow li+li::after{display:none}}
+
+.job{margin-top:32px;padding-left:24px;border-left:2px solid var(--line);position:relative}
+.job::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--cyan)}
+.job small{display:block;color:var(--dim);font-size:15px}
+.job ul{margin:10px 0 0;padding-left:18px;color:var(--soft);font-size:16px}
+.job li{margin-top:6px}
+
+.kit{margin:36px 0 0;border-top:1px solid var(--line)}
+.kit div{display:grid;grid-template-columns:10em minmax(0,1fr);gap:4px 20px;padding:13px 0;border-bottom:1px solid var(--line)}
+.kit dt{font-weight:600}.kit dd{margin:0;color:var(--soft);font-size:16px}
+@media(max-width:560px){.kit div{grid-template-columns:minmax(0,1fr)}}
+.note{font-size:15px;color:var(--dim);margin:18px 0 0}
+
+#contact{min-height:90vh;display:flex;align-items:center;padding-block:100px;text-align:center}
+#contact .wrap{width:100%}
+#contact h2{font-size:clamp(34px,5.4vw,76px);max-width:12em;margin:0 auto}
+#contact p{color:var(--soft);font-size:19px;margin:24px auto 32px;overflow-wrap:anywhere}
+#contact .row{justify-content:center}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:4px 28px;padding-block:28px;padding-right:180px}
+
+/* robot */
+#bot{position:fixed;right:max(12px,2vw);bottom:12px;z-index:40;width:420px;height:420px;border:0;padding:0;background:none;cursor:pointer;transform-origin:100% 100%;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+#bot canvas{width:100%;height:100%;display:block}
+#bot.hero{transform:translate(calc(-1 * max(0px,(100vw - 1240px)/2) - 1vw),calc(-50vh + 230px)) scale(1.1)}
+#bot.dock{transform:scale(.36)}
+#bot.plain,#bot.plain.hero,#bot.plain.dock{width:auto;height:48px;padding:0 20px;border-radius:12px;background:var(--ink);color:#0b0c10;font-weight:600;transform:none}
+#bubble{position:fixed;z-index:41;right:calc(max(12px,2vw) + 130px);bottom:110px;max-width:290px;padding:14px 16px;border:0;text-align:left;border-radius:16px 16px 4px 16px;background:var(--ink);color:#111318;font-size:15px;line-height:1.5;box-shadow:0 24px 48px -20px rgba(0,0,0,.8);cursor:pointer;transition:opacity .3s}
+#bubble b{display:block;font-size:13px;color:#4a4e5a;margin-bottom:2px}
+#bubble.off{opacity:0;visibility:hidden}
+#bubble.hero{right:calc(max(0px,(100vw - 1240px)/2) + 5vw);bottom:calc(50vh - 290px);border-radius:16px}
+@media(max-width:1100px) and (min-width:861px){#bot.hero{transform:translateY(calc(-50vh + 230px)) scale(.86)}.hero-txt{max-width:52vw}}
+@media(max-width:860px){
+ #hello{padding-bottom:230px}
+ #bot.hero{transform:scale(.46)}#bot.dock{transform:scale(.22)}
+ #bubble,#bubble.hero{right:calc(max(12px,2vw) + 100px);bottom:40px;max-width:min(270px,calc(100vw - 140px))}
+ #bubble.hero{right:calc(max(12px,2vw) + 180px);bottom:70px;max-width:min(270px,calc(100vw - 220px))}
+ #bubble:not(.hero){display:none}
+ footer .wrap{padding-right:130px}
+}
+@media(max-width:560px){
+ #hello{align-items:flex-start;padding:88px 0 200px}
+ #hello p{font-size:17px;margin:16px 0 24px}#hello .btn{padding:0 14px;font-size:15px}
+ .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px;padding-top:18px;font-size:14px}.facts b{font-size:17px}
+ #bubble.hero{bottom:56px;font-size:14px}
+}
+@media(max-width:560px) and (max-height:780px){#bot.hero{transform:scale(.22)}#bubble.hero{display:none}#hello{padding-bottom:110px}}
+
+/* chat */
+#panel{position:fixed;z-index:42;right:calc(max(12px,2vw) + 140px);bottom:20px;width:min(400px,calc(100vw - 24px));height:min(600px,calc(100dvh - 100px));display:none;flex-direction:column;background:#0f1117;border:1px solid #262a35;border-radius:22px;overflow:hidden;box-shadow:0 40px 80px -30px #000}
+#panel.open{display:flex;animation:pop .35s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.96)}}
+.ph{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 18px;border-bottom:1px solid var(--line)}
+.ph div{flex:1}.ph b{display:block;font-size:16px;line-height:1.3}.ph small{color:var(--dim);font-size:13px}
+.ph button{width:44px;height:44px;border-radius:12px;border:0;background:#1a1d26;font-size:20px;line-height:1;cursor:pointer}
+.ph button:hover{background:#252937}
+#msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:#2c303b transparent}
+.m{max-width:85%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;animation:pop .25s ease-out}
+.m.ai{background:#1a1d26;border-bottom-left-radius:4px;align-self:flex-start}
+.m.me{background:#3a60e6;color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.m.go{font-size:13px;color:var(--cyan);padding:2px 4px;align-self:flex-start}
+.dots{display:inline-flex;gap:5px;padding:4px 2px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--dim);animation:dot 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+#chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px}
+#chips[hidden]{display:none}
+#chips button{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #2c303b;background:#141722;font-size:14px;cursor:pointer}
+#chips button:hover{border-color:var(--cyan)}
+#ask{display:flex;gap:8px;padding:12px}
+#ask input{flex:1;min-height:46px;border-radius:12px;border:1px solid #2c303b;background:#08090d;padding:0 14px;font-size:16px}
+#ask button{width:46px;min-height:46px;border-radius:12px;border:0;background:var(--ink);color:#111;font-weight:700;font-size:18px;cursor:pointer}
+.mode{font-size:13px;color:var(--dim);padding:8px 18px 0;border-top:1px solid var(--line)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:640px){#panel{inset:76px 12px 12px;width:auto;height:auto}body.chatting #bot,body.chatting #bubble{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header id="hdr"><div class="wrap">
+<a class="logo" href="#hello">Bhavin<span>.</span></a>
+<nav><a href="#build">What I do</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a class="btn main sm" href="#contact">Contact me</a></nav>
+</div></header>
+
+<main>
+<section id="hello"><div class="wrap"><div class="hero-txt">
+<div class="label">DevOps Engineer in Rajkot, India</div>
+<h1 class="say">I build the pipelines and cloud your product ships on.</h1>
+<p>I'm Bhavin Kachhadiya. I automate deployments, write infrastructure as code and run secure cloud workloads on Azure, AWS and GCP.</p>
+<div class="row"><a class="btn main" href="#work">See my work</a><button class="btn line" id="talk" type="button">Ask Kubo, my AI guide</button></div>
+<div class="facts">
+<span><b>30%</b>shorter average deployment time</span>
+<span><b>15%</b>lower monthly Azure spend</span>
+<span><b>3+ years</b>hands-on in DevOps</span>
+</div>
+</div></div></section>
+
+<section class="ch" id="problem" data-shape="chaos"><div class="wrap"><div class="col">
+<div class="label">The problem</div>
+<h2 class="say">Shipping gets scary when every release is a manual job.</h2>
+<p class="lead">Servers set up by hand, environments that don't match, slow deployments, and problems that users notice before the team does.</p>
+</div></div></section>
+
+<section class="ch" id="build" data-shape="stack"><div class="wrap"><div class="col">
+<div class="label">What I do</div>
+<h2 class="say">I turn it into code: repeatable, reviewed and monitored.</h2>
+<div class="svc">
+<div><h3>CI/CD pipelines</h3><p>Automated build, test and release across multiple microservices.</p><span>Azure DevOps, GitHub Actions</span></div>
+<div><h3>Infrastructure as code</h3><p>Reusable modules that keep development, staging and production consistent.</p><span>Terraform, Ansible</span></div>
+<div><h3>Containers and orchestration</h3><p>Helm-based deployments with image scanning and role-based access.</p><span>Docker, Kubernetes</span></div>
+<div><h3>Monitoring and incident response</h3><p>Real-time alerts and central logs, so issues surface early.</p><span>Azure Monitor, Site24x7, ELK</span></div>
+<div><h3>Cloud security and cost</h3><p>IAM policies, vulnerability patching and right-sized workloads.</p><span>Azure, AWS, GCP</span></div>
+</div>
+</div></div></section>
+
+<section class="ch" id="process" data-shape="loop"><div class="wrap"><div class="col">
+<div class="label">How I ship</div>
+<h2 class="say">One loop takes every change from commit to production.</h2>
+<ol class="steps" id="steps">
+<li><b>Commit</b><p>Branch, code review and merge, with security in the conversation from the start.</p><small>Git, GitHub, GitLab</small></li>
+<li><b>Build and scan</b><p>Automated tests run, then the container image is built and scanned.</p><small>GitHub Actions, Docker</small></li>
+<li><b>Release</b><p>The same definitions roll through development, staging and production.</p><small>Terraform, Helm, Kubernetes</small></li>
+<li><b>Watch and improve</b><p>Metrics, logs and alerts feed the next change, and the next cost saving.</p><small>Azure Monitor, Site24x7, ELK</small></li>
+</ol>
+</div></div></section>
+
+<section class="ch" id="work" data-shape="cloud"><div class="wrap"><div class="col">
+<div class="label">Key projects</div>
+<h2 class="say">Production systems, designed and moved with care.</h2>
+<div class="work">
+<article class="proj" style="--c:#5fd8ff"><h3>B2Brocket.ai: cloud infrastructure and migration</h3><p>End-to-end move of infrastructure and applications to Azure, with minimal downtime and zero data loss.</p>
+<ol class="flow" aria-label="Architecture"><li>Cloudflare</li><li>Load balancer</li><li>Azure VMs</li><li>Azure Storage</li></ol>
+<ul><li>Highly available architecture for production workloads</li><li>Auto-scaling and traffic distribution for variable demand</li><li>Cloudflare for DNS, CDN and DDoS protection</li></ul></article>
+<article class="proj" style="--c:#ff8a6b"><h3>HRMS: human resource management system</h3><p>A platform for employees, leave and notices, with role-based access control.</p>
+<ol class="flow" aria-label="Attendance data flow"><li>Biometric machines</li><li>Cron sync</li><li>Database</li><li>Live dashboard</li></ol>
+<ul><li>Automated punch-entry sync, aggregated per user</li><li>REST APIs for attendance, leave history and reporting</li></ul></article>
+</div>
+</div></div></section>
+
+<section class="ch" id="experience" data-shape="helix"><div class="wrap"><div class="col">
+<div class="label">Experience</div>
+<h2 class="say">From writing front ends to running what's under them.</h2>
+<div class="job"><h3>DevOps Engineer, Evolution InfoSystem</h3><small>Rajkot, India. May 2023 to present</small>
+<ul><li>Built Azure DevOps and GitHub Actions pipelines that cut average deployment time by 30%.</li><li>Run Azure infrastructure: virtual machines, networking, separate environments and IAM.</li><li>Right-sized workloads to take 15% off monthly Azure expenses while holding performance SLAs.</li><li>Write the runbooks, security procedures and compliance reports, and work with vendors and auditors.</li></ul></div>
+<div class="job"><h3>Web Developer Trainee, Career Infoway</h3><small>Rajkot, India. April 2022 to April 2023</small>
+<ul><li>Developed responsive web apps with React.js and integrated REST APIs.</li></ul></div>
+<div class="job"><h3>M.Sc. in Information Technology</h3><small>Shree H. N. Shukla College, Saurashtra University. April 2014</small></div>
+</div></div></section>
+
+<section class="ch" id="skills" data-shape="wheel"><div class="wrap"><div class="col">
+<div class="label">Skills</div>
+<h2 class="say">The tools I reach for.</h2>
+<dl class="kit">
+<div><dt>Cloud</dt><dd>Azure, AWS, GCP, Hetzner, Heroku, Vercel, Render</dd></div>
+<div><dt>CI/CD</dt><dd>Azure DevOps, GitHub Actions, GitLab CI/CD, Jenkins</dd></div>
+<div><dt>Infrastructure</dt><dd>Terraform, Ansible, Linux (Ubuntu, CentOS), networking, load balancing</dd></div>
+<div><dt>Containers</dt><dd>Docker, Kubernetes, Helm, image scanning, RBAC</dd></div>
+<div><dt>Observability</dt><dd>Prometheus, Grafana, ELK Stack, Site24x7, Azure Monitor</dd></div>
+<div><dt>Security</dt><dd>IAM, encryption, network security, vulnerability management</dd></div>
+<div><dt>Code</dt><dd>Python, Bash, JavaScript, Node.js, React.js</dd></div>
+<div><dt>Data</dt><dd>MongoDB, Elasticsearch, TSDB, PGPool</dd></div>
+</dl>
+<p class="note">Now preparing for AWS Certified DevOps Engineer – Professional and Microsoft DevOps Engineer Expert, and studying advanced Kubernetes on the CKA track.</p>
+</div></div></section>
+
+<section id="contact" data-shape="planet"><div class="wrap">
+<div class="label">Get in touch</div>
+<h2 class="say">Let's make your next release a quiet one.</h2>
+<p>bhavinpatel5638@gmail.com</p>
+<div class="row"><a class="btn main" href="mailto:bhavinpatel5638@gmail.com">Email me</a><button class="btn line" id="copy" type="button">Copy address</button><a class="btn line" href="https://www.linkedin.com/in/bhavin-kachhadiya-402b06218" target="_blank" rel="noopener">LinkedIn</a><button class="btn line" id="talk2" type="button">Ask Kubo first</button></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Bhavin R. Kachhadiya</span><span>English, Hindi, Gujarati</span></div></footer>
+
+<button id="bot" class="hero" type="button" aria-label="Open chat with Kubo, the AI guide"></button>
+<button id="bubble" class="hero" type="button"><b>Kubo, AI guide</b><span id="btext"></span></button>
+
+<div id="panel" role="dialog" aria-label="Chat with Kubo">
+<div class="ph"><div><b>Kubo</b><small>Bhavin's AI guide</small></div><button id="close" type="button" aria-label="Close chat">×</button></div>
+<div id="msgs" aria-live="polite"></div>
+<div id="chips"></div>
+<div class="mode" id="mode">Prepared answers from Bhavin's resume.</div>
+<form id="ask"><label for="q" class="sr">Ask Kubo</label><input id="q" placeholder="Ask about projects, tools…" autocomplete="off"><button aria-label="Send">→</button></form>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const chapters=[...document.querySelectorAll('[data-shape]')];
+const allSecs=[$('#hello'),...chapters];
+const TAU=Math.PI*2,R=Math.random;
+let mx=0,my=0;
+
+/* headline words light up on scroll */
+document.querySelectorAll('.say').forEach(p=>{const w=p.textContent.split(' ');p.textContent='';w.forEach((x,i)=>{const s=document.createElement('span');s.textContent=x;p.append(s);if(i<w.length-1)p.append(' ');});});
+
+/* ---------- background: dust, cursor sparks, morphing particle shape ---------- */
+const cv=$('#bg'),cx=cv.getContext('2d'),N=1500;
+const tcol=['95,216,255','75,116,255','255,127,168','255,255,255'],trail=[];
+const dust=Array.from({length:70},(_,i)=>({x:R(),y:R(),v:.0002+R()*.0006,r:.6+R()*1.4,tw:.5+R()*2,ph:R()*TAU,c:tcol[i%4]}));
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;
+ if(!reduce&&trail.length<120)for(let k=0;k<2;k++)trail.push({x:e.clientX+(R()-.5)*8,y:e.clientY+(R()-.5)*8,vx:(R()-.5)*1.2,vy:(R()-.5)*1.2-.4,r:1.5+R()*2.5,life:1,c:tcol[Math.floor(R()*4)]});});
+
+const pm=()=>R()<.5?-1:1;
+const puffs=[[-.72,.12,0,.42],[-.2,-.22,0,.6],[.42,-.08,0,.5],[.85,.2,0,.34],[.1,.15,.25,.45]];
+/* each shape maps a particle index to a point; negative y is up */
+const sh={
+ chaos:()=>[(R()-.5)*3,(R()-.5)*2.4,(R()-.5)*3],
+ // six shipping containers, three high and two deep
+ stack:i=>{const b=i%6,oy=(b%3-1)*.62,oz=(b<3?-1:1)*.36,w=.98,h=.27,d=.31,k=R();
+  let p;if(k<.42)p=[(R()*2-1)*w,pm()*h,pm()*d];else if(k<.88)p=[-w+Math.floor(R()*11)*w/5,(R()*2-1)*h,pm()*d];else p=[pm()*w,pm()*h,(R()*2-1)*d];
+  return[p[0]+(b%3===1?.12:0),p[1]+oy,p[2]+oz];},
+ // the DevOps infinity loop
+ loop:i=>{const t=i/N*TAU,q=1+Math.sin(t)**2,a=R()*TAU,r=.13*Math.sqrt(R());return[1.4*Math.cos(t)/q+Math.cos(a)*r,1.5*Math.sin(t)*Math.cos(t)/q+Math.sin(a)*r,Math.sin(t)*.25+(R()-.5)*.12];},
+ cloud:()=>{for(let n=0;n<60;n++){const c=puffs[Math.floor(R()*5)],u=R()*2-1,a=R()*TAU,s=Math.sqrt(1-u*u),p=[c[0]+c[3]*s*Math.cos(a),c[1]+c[3]*u,c[2]+c[3]*s*Math.sin(a)];
+  if(p[1]>.46)p[1]=.46;if(!puffs.some(o=>o!==c&&Math.hypot(p[0]-o[0],p[1]-o[1],p[2]-o[2])<o[3]*.97))return p;}return[0,.46,0];},
+ helix:i=>{const t=i/N,a=t*Math.PI*8+(i%2)*Math.PI;return[Math.cos(a)*.6,t*2.6-1.3,Math.sin(a)*.6];},
+ // seven-spoke helm wheel
+ wheel:i=>{const k=i%20,z=(R()-.5)*.14;if(k<9){const a=R()*TAU,r=.82+(R()-.5)*.16;return[Math.cos(a)*r,Math.sin(a)*r,z];}
+  if(k<11){const a=R()*TAU,r=.2*Math.sqrt(R());return[Math.cos(a)*r,Math.sin(a)*r,z];}
+  const a=(i%7)/7*TAU-Math.PI/2,r=.2+R()*.98,o=(R()-.5)*(r>.95?.13:.06);return[Math.cos(a)*r-Math.sin(a)*o,Math.sin(a)*r+Math.cos(a)*o,z];},
+ planet:i=>{const n=N*.55,t=i*2.399963;if(i<n){const y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y);return[Math.cos(t)*r*.62,y*.62,Math.sin(t)*r*.62];}const rr=.95+R()*.5;return[Math.cos(t)*rr,(R()-.5)*.04,Math.sin(t)*rr];}
+};
+/* colour, lift (share of screen height), horizontal centre (share of width), strength */
+const look={chaos:[255,106,69,0,.75,1],stack:[95,216,255,0,.75,1],loop:[95,216,255,-.17,.75,1],cloud:[140,170,255,0,.75,1],helix:[95,216,255,0,.75,1],wheel:[95,140,255,0,.75,1],planet:[255,106,69,0,.5,.45]};
+const order=chapters.map(s=>s.dataset.shape),T={};
+for(const k of order)T[k]=Array.from({length:N},(_,i)=>sh[k](i));
+const P=T.chaos.map(p=>p.slice());
+let W=0,H=0,ax=0,ay=0,tm=0,prog=0,alpha=0;
+function size(){const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);}
+const roBg=new ResizeObserver(size);roBg.observe(cv);
+const ease=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2;
+function drawBg(dt){
+ if(!W)return;
+ cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+ const tt=performance.now()/1000;
+ for(const d of dust){if(!reduce){d.y-=d.v;if(d.y<-.02){d.y=1.02;d.x=R();}}const tw=.35+.65*Math.max(0,Math.sin(tt*d.tw+d.ph));cx.fillStyle=`rgba(${d.c},${.55*tw})`;cx.beginPath();cx.arc(d.x*W,d.y*H,d.r,0,TAU);cx.fill();}
+ for(let i=trail.length-1;i>=0;i--){const p=trail[i];p.life-=.022;if(p.life<=0){trail.splice(i,1);continue;}p.x+=p.vx;p.y+=p.vy;p.vy+=.02;cx.fillStyle=`rgba(${p.c},${p.life*.8})`;cx.beginPath();cx.arc(p.x,p.y,p.r*p.life,0,TAU);cx.fill();}
+ cx.globalCompositeOperation='source-over';
+ if(alpha<.01)return;
+ tm+=reduce?0:dt*.36;ax+=(my*.6-ax)*.05;ay+=(mx*.9-ay)*.05;
+ const k=Math.min(order.length-1,prog),i0=Math.floor(k),i1=Math.min(order.length-1,i0+1),f=ease(Math.min(1,Math.max(0,(k-i0-.2)/.6)));
+ const A=T[order[i0]],B=T[order[i1]],c0=look[order[i0]],c1=look[order[i1]],c=c0.map((v,j)=>v+(c1[j]-v)*f),rgb=c.slice(0,3).map(Math.round);
+ const mob=W<=860,S=Math.min(W,H)*(mob?.36:.3),ox=mob?W/2:W*c[4],oy=H*(.5+(mob?0:c[3]));
+ const ry=Math.sin(tm)*.6+ay,rx=ax+.28,cy=Math.cos(ry),sy=Math.sin(ry),cr=Math.cos(rx),sr=Math.sin(rx),sp=reduce?1:1-Math.exp(-dt*4.5);
+ for(let i=0;i<N;i++){
+  const p=P[i],a=A[i],b=B[i];
+  for(let j=0;j<3;j++)p[j]+=((a[j]+(b[j]-a[j])*f)-p[j])*sp;
+  const x2=p[0]*cy-p[2]*sy,z2=p[0]*sy+p[2]*cy,y2=p[1]*cr-z2*sr,z3=p[1]*sr+z2*cr;
+  const s=2.6/(2.6+z3),d=Math.min(1,Math.max(0,(z3+1.3)/2.6)),sz=(1-d)*2.2+.7;
+  cx.fillStyle=`rgba(${rgb},${(.2+.75*(1-d))*alpha*(mob?.22:c[5])})`;
+  cx.fillRect(ox+x2*S*s,oy+y2*S*s,sz,sz);
+ }
+}
+
+/* ---------- Kubo, the 3D robot ---------- */
+const bot={eyes:[],wave:0,talk:0,think:false,blink:0,nextBlink:2};
+let renderer=null,scene,camera,root,pGeo=null;
+const PN=180,SP=120,pd=[];
+function buildBot(){
+ const T3=THREE;
+ renderer=new T3.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));renderer.setSize(420,420,false);
+ renderer.outputEncoding=T3.sRGBEncoding;renderer.toneMapping=T3.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+ scene=new T3.Scene();camera=new T3.PerspectiveCamera(28,1,.1,50);camera.position.set(0,.2,7.6);
+ scene.add(new T3.HemisphereLight(0xffffff,0x1a2040,1));
+ const light=(L,c,n,r,x,y,z)=>{const l=r?new L(c,n,r):new L(c,n);l.position.set(x,y,z);scene.add(l);};
+ light(T3.DirectionalLight,0xffffff,1.4,0,3,4,5);light(T3.DirectionalLight,0xcfe0ff,.5,0,-4,1,3);
+ light(T3.PointLight,0x4b74ff,3.2,12,-2.5,1.5,-2);light(T3.PointLight,0xff8f6b,1.4,10,2.5,-.5,-1.5);
+ const std=(color,roughness,metalness,o)=>new T3.MeshStandardMaterial({color,roughness,metalness,...o});
+ const white=std(0xfafbfd,.22,.04),grey=std(0xc9cfdb,.32,.25),visor=std(0x060814,.06,.75),coral=std(0xff2a10,.45,.1),coralD=std(0xa81a08,.5,.1);
+ const glow=std(0x112dff,.3,0,{emissive:0x0a2aff,emissiveIntensity:1.3});
+ const eyeM=new T3.MeshBasicMaterial({color:0x18b4ff}),shine=new T3.MeshBasicMaterial({color:0xffffff});
+ const blush=new T3.MeshBasicMaterial({color:0xff3764,transparent:true,opacity:.55});
+ bot.eyeM=eyeM;bot.glow=glow;
+ const put=(par,g,m,x=0,y=0,z=0,sx=1,sy=1,sz=1)=>{const o=new T3.Mesh(g,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);par.add(o);return o;};
+ const S=r=>new T3.SphereGeometry(r,48,32),C=(a,b,h,n=40)=>new T3.CylinderGeometry(a,b,h,n);
+ root=new T3.Group();scene.add(root);
+ const body=bot.body=new T3.Group();root.add(body);
+ put(body,S(.46),white,0,0,0,1,1.05,.9);
+ put(body,C(.11,.11,.04,6),glow,0,.1,.41).rotation.x=Math.PI/2; // hexagon chest light
+ put(body,C(.13,.16,.12),grey,0,.5);
+ const head=bot.head=new T3.Group();head.position.y=1.02;body.add(head);
+ put(head,S(.72),white,0,0,0,1.12,.97,1);
+ put(head,S(.66),visor,0,-.04,.4,.95,.72,.6);
+ for(const x of[-.25,.25]){const g=new T3.Group();g.position.set(x,.03,.77);put(g,S(.13),eyeM,0,0,0,.95,1.25,.35);put(g,S(.04),shine,.045,.065,.05);put(g,S(.02),shine,-.04,-.05,.05);head.add(g);bot.eyes.push(g);}
+ bot.smile=put(head,new T3.TorusGeometry(.085,.02,10,28,Math.PI),eyeM,0,-.15,.78);bot.smile.rotation.z=Math.PI;
+ for(const x of[-.42,.42])put(head,S(.07),blush,x,-.13,.69,1.35,.75,.3);
+ for(const x of[-1,1]){put(head,S(.17),white,x*.8,0,0,.55,1,1);put(head,new T3.TorusGeometry(.115,.028,16,40),glow,x*.86).rotation.y=Math.PI/2;}
+ const ant=bot.ant=new T3.Group();ant.position.y=.64;head.add(ant);
+ put(ant,C(.02,.02,.26),grey,0,.13);bot.tip=put(ant,S(.075),glow,0,.3);
+ const arm=side=>{const g=new T3.Group();g.position.set(side*.47,.12,0);put(g,S(.11),grey);put(g,C(.09,.085,.26),white,0,-.17);put(g,S(.12),white,0,-.36);g.rotation.z=side*.25;body.add(g);return g;};
+ bot.armL=arm(-1);bot.armR=arm(1);
+ // a small shipping container carried in the left hand
+ const box=new T3.Group();box.position.set(-.1,-.55,.1);bot.armL.add(box);
+ put(box,new T3.BoxGeometry(.52,.27,.27),coral);
+ for(let i=0;i<7;i++)put(box,new T3.BoxGeometry(.03,.22,.29),coralD,-.21+i*.07);
+ for(const x of[-.18,.18]){put(body,C(.1,.09,.2),grey,x,-.5);put(body,S(.15),white,x,-.62,.05,1,.6,1.3);}
+ const ring=bot.ring=put(scene,new T3.RingGeometry(.3,.62,64),new T3.MeshBasicMaterial({color:0x5fd8ff,transparent:true,opacity:.3,blending:T3.AdditiveBlending,side:T3.DoubleSide,depthWrite:false}),0,-1.32);
+ ring.rotation.x=-Math.PI/2;
+ // sparkles around the robot, plus a burst when it waves
+ pGeo=new T3.BufferGeometry();
+ for(const [n,c] of [['position',3],['pc',3],['a',1],['s',1]])pGeo.setAttribute(n,new T3.BufferAttribute(new Float32Array(PN*c),c));
+ const pal=[[.37,.85,1],[.3,.45,1],[1,.5,.4],[1,1,1],[1,.8,.4]];
+ for(let i=0;i<PN;i++){pGeo.attributes.pc.setXYZ(i,...pal[i%5]);pd.push({r:1.05+R()*.7,ang:R()*TAU,y:-1.1+R()*2.6,sp:(.15+R()*.35)*pm(),ph:R()*TAU,tw:1+R()*2.5,life:0,v:[0,0,0],p:[0,-5,0]});}
+ scene.add(new T3.Points(pGeo,new T3.ShaderMaterial({transparent:true,depthWrite:false,blending:T3.AdditiveBlending,uniforms:{pr:{value:renderer.getPixelRatio()}},
+  vertexShader:'attribute vec3 pc;attribute float a;attribute float s;varying vec3 vC;varying float vA;uniform float pr;void main(){vC=pc;vA=a;vec4 mv=modelViewMatrix*vec4(position,1.0);gl_PointSize=s*pr*(380.0/-mv.z);gl_Position=projectionMatrix*mv;}',
+  fragmentShader:'varying vec3 vC;varying float vA;void main(){float g=smoothstep(0.5,0.0,length(gl_PointCoord-0.5));gl_FragColor=vec4(vC*g*g,g*g*vA);}'})));
+ $('#bot').append(renderer.domElement);
+ hello();
+}
+function hello(){bot.wave=1.8;if(!pGeo||reduce)return;for(let i=SP;i<PN;i++){const th=R()*TAU,u=2*R()-1,s=Math.sqrt(1-u*u),v=1.2+R()*1.8;Object.assign(pd[i],{life:1,p:[.75,.55,.3],v:[s*Math.cos(th)*v,u*v+.6,s*Math.sin(th)*v*.6]});}}
+function drawBot(dt){
+ if(!renderer)return;
+ const t=performance.now()/1000,m=reduce?0:1,H=bot.head.rotation;
+ root.position.y=-.5+Math.sin(t*1.8)*.07*m;
+ H.y+=(mx*.9-H.y)*.08;H.x+=(my*.4-H.x)*.08;H.z=Math.sin(t*1.1)*.07*m;
+ bot.body.rotation.y+=(mx*.35-bot.body.rotation.y)*.05;
+ bot.ant.rotation.z=(Math.sin(t*2.4)*.14-H.y*.15)*m;
+ let up=0;
+ if(bot.wave>0&&m){bot.wave-=dt;up=Math.max(0,Math.min(1,bot.wave*3,(1.8-bot.wave)*4));bot.armR.rotation.z=.25+up*2.5+Math.sin(t*11)*.35*up;}
+ else bot.armR.rotation.z+=(.25-bot.armR.rotation.z)*.1;
+ bot.armL.rotation.x+=((bot.think&&m?-1:0)-bot.armL.rotation.x)*.1;bot.armL.rotation.z=-.25-Math.sin(t*1.8)*.06*m;
+ bot.nextBlink-=dt;let ey=1;
+ if(bot.nextBlink<0&&m){bot.blink=.14;bot.nextBlink=2.2+R()*3;}
+ if(bot.blink>0){bot.blink-=dt;ey=.1;}
+ ey*=1-up*.55;bot.eyes.forEach(e=>e.scale.y=ey);
+ if(bot.talk>0)bot.talk-=dt;bot.smile.scale.y=bot.talk>0&&m?.6+.7*Math.abs(Math.sin(t*13)):1;
+ bot.eyeM.color.setHex(bot.think?0xff7710:0x18b4ff);
+ const beat=bot.think?Math.abs(Math.sin(t*6))*m:0;
+ bot.glow.emissiveIntensity=1.3+beat*1.4;bot.tip.scale.setScalar(1+beat*.5);
+ bot.ring.material.opacity=.24+.1*Math.sin(t*3)*m;
+ const {position:pos,a:al,s:sz}=pGeo.attributes;
+ for(let i=0;i<PN;i++){const d=pd[i];
+  if(i<SP){d.ang+=d.sp*dt*m;const tw=Math.max(0,Math.sin(t*d.tw*m+d.ph));pos.setXYZ(i,Math.cos(d.ang)*d.r,d.y,Math.sin(d.ang)*d.r*.55);al.setX(i,.15+.8*tw**3);sz.setX(i,.07+.1*tw*tw);}
+  else{if(d.life>0){d.life-=dt*.9;for(let j=0;j<3;j++){d.p[j]+=d.v[j]*dt;d.v[j]*=.95;}d.v[1]-=dt*.9;}pos.setXYZ(i,...d.p);al.setX(i,Math.max(0,d.life));sz.setX(i,.16*Math.max(0,d.life)+.02);}
+ }
+ pos.needsUpdate=al.needsUpdate=sz.needsUpdate=true;
+ renderer.render(scene,camera);
+}
+const botEl=$('#bot'),bubble=$('#bubble'),panel=$('#panel'),hdr=$('#hdr'),stepsEl=$('#steps'),stepLis=[...stepsEl.children];
+try{buildBot();}catch(e){renderer=null;botEl.classList.add('plain');botEl.textContent='Ask Kubo';} // no WebGL or no library: a plain button still opens the chat
+let last=performance.now();
+function loop(now){const dt=Math.min(.25,(now-last)/1000);last=now;drawBg(dt);drawBot(dt);requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+
+/* ---------- scroll story ---------- */
+const lines={
+ hello:"Hi, I'm Kubo! Scroll down for Bhavin's story, or click me to ask anything.",
+ problem:"Sound familiar? This is the mess DevOps is meant to fix.",
+ build:"Everything packed, labelled and stacked. These are the five things Bhavin does most.",
+ process:"", // quiet here: the bubble would cover the last step
+ work:"Two real projects. Ask me about either one.",
+ experience:"Front-end training first, DevOps since May 2023.",
+ skills:"Looking for a specific tool? Just ask me.",
+ contact:"Ready? Email is the best way to reach Bhavin."
+};
+const names={hello:'the intro',problem:'the problem',build:'what Bhavin does',process:'the delivery loop',work:'projects',experience:'experience',skills:'skills',contact:'contact'};
+let cur='',typer=0,hider=0;
+function typeLine(t){clearInterval(typer);const el=$('#btext');bot.talk=Math.min(3,t.length/28);if(reduce){el.textContent=t;return;}let n=0;el.textContent='';typer=setInterval(()=>{n+=2;el.textContent=t.slice(0,n);if(n>=t.length)clearInterval(typer);},18);}
+function onScroll(){
+ const vh=innerHeight;let id='hello';
+ for(const s of allSecs)if(s.getBoundingClientRect().top<vh*.55)id=s.id;
+ let p=-1;chapters.forEach((s,i)=>{const t=(vh*.8-s.getBoundingClientRect().top)/vh;if(t>0)p=i-1+Math.min(1,t);});
+ prog=Math.max(0,p);alpha=Math.max(0,Math.min(1,p+1));
+ document.querySelectorAll('.say').forEach(el=>{const r=el.getBoundingClientRect(),w=el.children,pr=reduce||el.closest('#hello')?1:Math.min(1,Math.max(0,(vh*.92-r.top)/(r.height+vh*.25))),n=Math.round(pr*w.length);for(let i=0;i<w.length;i++)w[i].classList.toggle('lit',i<n);});
+ const sp=Math.min(1,Math.max(0,(vh*.85-stepsEl.getBoundingClientRect().top)/(vh*.35)));
+ stepsEl.style.setProperty('--p',(sp*100).toFixed(1)+'%');stepLis.forEach((l,i)=>l.classList.toggle('on',sp>=i/4));
+ hdr.classList.toggle('solid',scrollY>40);
+ const open=panel.classList.contains('open'),inHero=!open&&id==='hello'&&scrollY<vh*.35;
+ botEl.classList.toggle('hero',inHero);botEl.classList.toggle('dock',!inHero);bubble.classList.toggle('hero',inHero);
+ if(id!==cur){cur=id;if(!open){clearTimeout(hider);bubble.classList.toggle('off',!lines[id]);typeLine(lines[id]);if(id==='contact')bot.wave=1.6;
+  if(id!=='hello')hider=setTimeout(()=>bubble.classList.add('off'),5000);}}
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+/* ---------- chat ---------- */
+const MAIL='bhavinpatel5638@gmail.com';
+const profile=`Bhavin R. Kachhadiya is a DevOps Engineer in Rajkot, Gujarat, India, with 3+ years of hands-on experience.
+Current role: DevOps Engineer at Evolution InfoSystem, Rajkot, May 2023 to present. CI/CD with Azure DevOps and GitHub Actions (average deployment time down 30%); Azure infrastructure (VMs, networking, environment segregation, IAM); reusable Terraform modules; Docker, Kubernetes, Helm, image scanning, RBAC; monitoring with Site24x7, Azure Monitor and ELK; security patching and DevSecOps; 15% lower monthly Azure expenses while keeping performance SLAs; documentation, runbooks, compliance reports.
+Before that: Web Developer Trainee at Career Infoway, Rajkot, April 2022 to April 2023 (HTML, CSS, JavaScript, React.js, REST APIs).
+Project 1: B2Brocket.ai cloud infrastructure and migration. Highly available Azure architecture, VMs with load balancing and auto-scaling, Azure Storage, Cloudflare for DNS, CDN and DDoS protection, end-to-end migration with minimal downtime and zero data loss.
+Project 2: HRMS. Role-based access, employee and leave management, notices, cron jobs syncing punch entries from biometric machines, REST APIs for a real-time dashboard.
+Skills: Azure, AWS, GCP, Hetzner, Heroku, Vercel, Render; Azure DevOps, GitHub Actions, GitLab CI/CD, Jenkins; Terraform, Ansible; Docker, Kubernetes, Helm; Prometheus, Grafana, ELK, Site24x7, Azure Monitor; Python, Bash, JavaScript, Node.js, React.js; MongoDB, Elasticsearch, TSDB, PGPool; Linux (Ubuntu, CentOS).
+Education: M.Sc. in Information Technology, Shree H. N. Shukla College, Saurashtra University, April 2014.
+Certifications: none held yet. Preparing for AWS Certified DevOps Engineer - Professional and Microsoft DevOps Engineer Expert; studying Kubernetes on the CKA track.
+Languages: English (professional), Hindi and Gujarati (native).
+Contact: ${MAIL} or LinkedIn (linkedin.com/in/bhavin-kachhadiya-402b06218).`;
+const canned=[
+ [/certif|cka\b|exam/i,"Bhavin is preparing for AWS Certified DevOps Engineer – Professional and Microsoft DevOps Engineer Expert, and studying Kubernetes on the CKA track.",'skills'],
+ [/hrms|attendance|biometric/i,"The HRMS handles employees, leave and notices. Cron jobs pull punch entries from biometric machines, and REST APIs feed a real-time dashboard.",'work'],
+ [/b2b|migrat/i,"For B2Brocket.ai, Bhavin designed the Azure architecture and migrated infrastructure and applications to it, with minimal downtime and zero data loss.",'work'],
+ [/cost|spend|saving|cheap/i,"By analysing usage and right-sizing workloads, Bhavin cut monthly Azure expenses by 15% while maintaining performance SLAs.",'experience'],
+ [/contact|hire|e-?mail|reach|available|salary|rate|notice|linkedin/i,`Email ${MAIL} or message Bhavin on LinkedIn. Availability and terms are best asked directly.`,'contact'],
+ [/project|work on|portfolio|example|built/i,"Two key projects: a cloud migration to Azure for B2Brocket.ai, and an HR management system.",'work'],
+ [/secur|iam\b|vulnerab|devsecops/i,"IAM policies, image scanning, RBAC and vulnerability patching, with security brought in from the start of development.",'build'],
+ [/monitor|alert|\blogs?\b|logging|grafana|prometheus|elk/i,"Bhavin sets up alerting and logs with Site24x7, Azure Monitor and ELK, and also lists Prometheus and Grafana.",'skills'],
+ [/docker|kube|k8s|container|helm/i,"Yes. Bhavin containerises applications with Docker and runs them on Kubernetes, with Helm deployments, image scanning and RBAC.",'build'],
+ [/pipeline|ci\/?cd|deploy|release|process/i,"Bhavin's Azure DevOps and GitHub Actions pipelines cut average deployment time by 30%. Here is how a change moves through.",'process'],
+ [/stack|tech|tools?\b|skill|azure|aws|gcp|cloud|docker|kube|k8s|terraform|ansible|jenkins|python|linux|helm/i,"Mostly Azure, Terraform, Docker, Kubernetes, Azure DevOps and GitHub Actions, plus AWS, GCP, Ansible, Python and Bash.",'skills'],
+ [/experience|years|company|job|career|background|resume|\bcv\b/i,"DevOps Engineer at Evolution InfoSystem since May 2023, after a year as a web developer trainee at Career Infoway.",'experience'],
+ [/educat|degree|college|stud(y|ied)|universit/i,"Bhavin has an M.Sc. in Information Technology from Shree H. N. Shukla College, Saurashtra University.",'experience'],
+ [/languages?|speak|hindi|gujarati/i,"English at a professional level, plus native Hindi and Gujarati.",null],
+ [/where|location|based|india|time ?zone/i,"Bhavin is based in Rajkot, Gujarat, India (UTC+5:30).",null],
+ [/kubo|robot|who are you/i,"I'm Kubo, the guide on this page. The box I'm carrying is a container, of course.",null],
+ [/^(hi|hey|hello|namaste)\b/i,"Hello! Ask me about Bhavin's projects, tools or experience.",null]];
+const msgs=$('#msgs'),q=$('#q'),chips=$('#chips'),mode=$('#mode');
+let ai=null,hist=[],log=[],busy=false;
+function show(cls,t){const d=document.createElement('div');d.className='m '+cls;d.textContent=t;msgs.append(d);msgs.scrollTop=msgs.scrollHeight;return d;}
+function add(cls,t){log.push([cls,t]);return show(cls,t);}
+function typing(){const d=show('ai','');d.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';msgs.scrollTop=msgs.scrollHeight;return d;}
+function go(id){const el=names[id]&&document.getElementById(id);if(!el)return;el.scrollIntoView({behavior:reduce?'auto':'smooth'});add('go','↓ Taking you to '+names[id]);}
+function cannedAnswer(t){bot.talk=2;const hit=canned.find(c=>c[0].test(t)),a=hit?hit[1]:`I don't have that one. Try projects, tools or experience, or email Bhavin at ${MAIL}.`;add('ai',a);hist.push({role:'assistant',content:a});if(hit&&hit[2])setTimeout(()=>go(hit[2]),500);}
+(async()=>{try{ai=await window.claude?.use?.('sample');}catch(e){ai=null;}if(ai)mode.textContent="Answers by Claude, based on Bhavin's resume.";})();
+async function ask(t){
+ t=t.trim();if(busy||!t)return;
+ busy=true;chips.hidden=true;add('me',t);hist.push({role:'user',content:t});bot.think=true;
+ const out=typing();
+ if(ai)try{
+  const sys=`You are Kubo, a friendly robot guide on Bhavin's DevOps portfolio, talking to a recruiter or potential client. Reply in 1 to 3 short, simple sentences of plain text, in the visitor's language. Refer to Bhavin by name or as "they". Use only these facts; if the answer is not here, say so and suggest emailing Bhavin. Never invent prices, availability, clients or results.\n${profile}\nWhen a section would help, call go_to_section. Section ids: ${Object.keys(names).join(', ')}.`;
+  const r=await ai([{role:'user',content:sys+'\n\nThe conversation follows.'},{role:'assistant',content:'Understood.'},...hist.slice(-9)],{cache:false,modelTier:'default',
+   onText:({text})=>{bot.talk=.6;out.textContent=text;msgs.scrollTop=msgs.scrollHeight;},
+   tools:[{name:'go_to_section',description:'Scroll the visitor to a section of the page.',inputSchema:{type:'object',properties:{id:{type:'string',enum:Object.keys(names)}},required:['id']},execute:({id})=>{go(id);return 'scrolled';}}]});
+  if(!r.text)throw new Error('empty');
+  out.remove();add('ai',r.text);hist.push({role:'assistant',content:r.text});
+ }catch(e){
+  if(e&&e.code==='not_granted'){ai=null;mode.textContent="Prepared answers from Bhavin's resume.";}
+  out.remove();cannedAnswer(t);
+ }else{await new Promise(r=>setTimeout(r,700));out.remove();cannedAnswer(t);}
+ bot.think=false;busy=false;
+}
+['Show me the projects','What tools does Bhavin use?','How much Azure cost was saved?','Any certifications?','How do I get in touch?'].forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>ask(c);chips.append(b);});
+function openChat(){panel.classList.add('open');document.body.classList.add('chatting');bubble.classList.add('off');clearTimeout(hider);onScroll();hello();if(!log.length)add('ai',"Hi, I'm Kubo. I know Bhavin's work well. Ask me anything, or tap a question below.");q.focus();}
+function closeChat(){panel.classList.remove('open');document.body.classList.remove('chatting');cur='';onScroll();botEl.focus({preventScroll:true});}
+botEl.onclick=()=>panel.classList.contains('open')?closeChat():openChat();
+$('#talk').onclick=$('#talk2').onclick=bubble.onclick=openChat;$('#close').onclick=closeChat;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))closeChat();});
+$('#ask').addEventListener('submit',e=>{e.preventDefault();if(busy)return;const t=q.value;q.value='';ask(t);});
+$('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(MAIL);b.textContent='Copied';}catch(x){b.textContent='Select it above';}setTimeout(()=>b.textContent='Copy address',2000);};
+
+/* keep the conversation if the page updates while open */
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({log,hist,draft:q.value,open:panel.classList.contains('open')}));
+const restore=d=>{if(!d?.log?.length)return;log=d.log;hist=d.hist||[];msgs.textContent='';log.forEach(m=>show(...m));q.value=d.draft||'';chips.hidden=hist.length>0;if(d.open)openChat();};
+if(hot?.ready)hot.ready(restore);else restore(hot?.data);
+}
+</script>
+</body>
+</html>
