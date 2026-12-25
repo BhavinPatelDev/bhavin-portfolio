@@ -11,7 +11,7 @@ export const person = {
   languages: "English, Hindi, Gujarati",
 };
 
-/** Page sections in scroll order.. `shape` is the particle shape behind it, `line` is what Kubo says. */
+/** Page sections in scroll order. `shape` is the particle shape behind it, `line` is what Kubo says. */
 export const sections = [
   {
     id: "hello",
